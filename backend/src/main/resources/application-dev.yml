@@ -1,0 +1,12 @@
+server:
+  address: 127.0.0.1
+
+spring:
+  datasource:
+    url: ${DEV_DB_URL:jdbc:mysql://127.0.0.1:3306/acm_arena_dev}
+    username: ${DEV_DB_USERNAME:arena_dev}
+    password: ${DEV_DB_PASSWORD}
+
+logging:
+  level:
+    com.acmarena: DEBUG

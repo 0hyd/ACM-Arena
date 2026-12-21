@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: acm-arena
+  profiles:
+    default: dev
+  autoconfigure:
+    # 账号由项目提供，不生成 Spring Boot 默认用户和随机密码。
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: never
+  mvc:
+    problemdetails:
+      enabled: true
+  jackson:
+    time-zone: UTC
+
+server:
+  port: 8080
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        http-only: true
+        same-site: lax
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    # 判题源码、隐藏用例和凭据可能出现在 SQL 参数中。
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+---
+# Knife4j 从静态资源提供 /doc.html。前端独立部署，非开发环境同时关闭页面和文档数据。
+spring:
+  config:
+    activate:
+      on-profile: "!dev | prod"
+  web:
+    resources:
+      add-mappings: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
