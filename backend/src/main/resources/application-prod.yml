@@ -1,0 +1,19 @@
+server:
+  shutdown: graceful
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: true
+
+spring:
+  datasource:
+    url: ${PROD_DB_URL}
+    username: ${PROD_DB_USERNAME}
+    password: ${PROD_DB_PASSWORD}
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+logging:
+  level:
+    com.acmarena: INFO
