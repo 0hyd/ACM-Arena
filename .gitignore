@@ -1,0 +1,12 @@
+.idea/
+*.iml
+.DS_Store
+/backend/target/
+.env
+.env.*
+!.env.example
+/backend/application-local.*
+/backend/src/main/resources/application-local.*
+
+# 本地协作约定，不上传
+AGENTS.md
